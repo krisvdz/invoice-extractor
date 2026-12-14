@@ -1,0 +1,88 @@
+:root {
+  --bg: #f6f7fb;
+  --surface: #fff;
+  --text: #1c2333;
+  --muted: #6b7385;
+  --border: #dfe3ee;
+  --primary: #2f54d8;
+  --danger: #c0392b;
+  --warn-bg: #fff6e0;
+  --warn-text: #8a5a00;
+  color-scheme: light;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  color: var(--text);
+  background: var(--bg);
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; line-height: 1.5; }
+a { color: var(--primary); }
+h1 { font-size: 1.4rem; margin: 0.2rem 0; }
+h2 { font-size: 1.05rem; margin: 1.4rem 0 0.5rem; }
+
+.topbar {
+  display: flex; align-items: baseline; gap: 1rem; padding: 0.9rem 1.5rem;
+  background: var(--surface); border-bottom: 1px solid var(--border);
+}
+.brand { font-weight: 700; font-size: 1.1rem; text-decoration: none; color: var(--text); }
+.tagline { color: var(--muted); font-size: 0.9rem; }
+.container { max-width: 1200px; margin: 0 auto; padding: 1.5rem; }
+
+.btn {
+  display: inline-block; padding: 0.5rem 0.9rem; border: 1px solid var(--border); border-radius: 8px;
+  background: var(--surface); color: var(--text); font: inherit; cursor: pointer; text-decoration: none;
+}
+.btn:hover:not(:disabled) { border-color: var(--primary); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn-primary { background: var(--primary); border-color: var(--primary); color: #fff; }
+.btn-danger { color: var(--danger); border-color: var(--danger); margin-left: auto; }
+.link { background: none; border: 0; color: var(--muted); cursor: pointer; font-size: 1rem; }
+:focus-visible { outline: 3px solid #9db4ff; outline-offset: 2px; }
+
+.dropzone {
+  border: 2px dashed var(--border); border-radius: 12px; background: var(--surface);
+  padding: 1.6rem; text-align: center;
+}
+.dropzone.dragging { border-color: var(--primary); background: #eef2ff; }
+.hint { color: var(--muted); font-size: 0.85rem; }
+.empty { text-align: center; color: var(--muted); padding: 2rem; }
+.info { background: #eef2ff; padding: 0.6rem 0.8rem; border-radius: 8px; }
+
+.toolbar { display: flex; align-items: center; justify-content: space-between; margin: 1.6rem 0 0.8rem; gap: 1rem; }
+.toolbar-actions { display: flex; align-items: center; gap: 1rem; }
+
+.table { width: 100%; border-collapse: collapse; background: var(--surface); border-radius: 10px; overflow: hidden; }
+.table th, .table td { padding: 0.55rem 0.7rem; text-align: left; border-bottom: 1px solid var(--border); }
+.table th { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); }
+
+.badge { padding: 0.15rem 0.6rem; border-radius: 999px; font-size: 0.8rem; font-weight: 600; white-space: nowrap; }
+.badge-processing { background: #e8eefc; color: #2f54d8; }
+.badge-pending_review { background: var(--warn-bg); color: var(--warn-text); }
+.badge-approved { background: #e3f6e8; color: #1e7a3a; }
+.badge-failed { background: #fde8e6; color: var(--danger); }
+
+.errors { color: var(--danger); background: #fde8e6; padding: 0.6rem 0.9rem; border-radius: 8px; margin: 0.8rem 0; list-style: none; }
+.warnings { list-style: none; padding: 0.7rem 0.9rem; margin: 0 0 1rem; background: var(--warn-bg); color: var(--warn-text); border-radius: 8px; }
+
+.review { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr); gap: 1.2rem; align-items: start; }
+.preview { position: sticky; top: 1rem; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+.preview iframe, .preview img { width: 100%; height: 78vh; border: 0; object-fit: contain; display: block; }
+.form-panel { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 1.2rem; }
+
+.grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0.8rem; }
+label { display: flex; flex-direction: column; font-size: 0.85rem; color: var(--muted); gap: 0.25rem; }
+input, select {
+  font: inherit; color: var(--text); padding: 0.4rem 0.55rem; border: 1px solid var(--border); border-radius: 6px; background: #fff;
+}
+input:disabled { background: var(--bg); }
+.lines input { width: 100%; padding: 0.3rem 0.4rem; }
+.lines td:first-child { width: 42%; }
+.actions { display: flex; gap: 0.6rem; margin-top: 1.2rem; }
+
+@media (max-width: 900px) {
+  .review { grid-template-columns: 1fr; }
+  .preview { position: static; }
+  .preview iframe, .preview img { height: 50vh; }
+  .grid { grid-template-columns: 1fr; }
+  .toolbar { flex-wrap: wrap; }
+}
